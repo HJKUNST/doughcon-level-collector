@@ -1,5 +1,17 @@
 # DOUGHCON Collector
 
+Collects the unofficial Pentagon Pizza Index (DOUGHCON) every 30 minutes and builds a long-running time series for comparison with US markets.
+
+- A Cloudflare Worker cron fetches the index every 30 minutes, buffers readings in KV and commits them to `data/doughcon_raw.csv` once a day
+- GitHub Actions cron proved unreliable at 30-minute intervals on a new repo, so it stays as a backup alongside an hourly freshness monitor
+- `merger.py` joins the series with market data from yfinance for analysis
+
+Run once locally: `pip install -r requirements.txt && python collector.py` (details below).
+
+---
+
+## 한국어
+
 Pentagon Pizza Index(DOUGHCON) 비공식 API 를 30분 간격으로 수집하여
 미국 증시와의 상관관계 분석을 위한 장기 시계열 데이터셋을 구축합니다.
 
